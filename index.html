@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Charapita – Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#D92B1A; --orange:#F25C1A; --yellow:#F2A90D;
+  --dark:#1A0A05; --dark2:#120602; --card-dark:#1A0A05;
+  --cream:#FDF6EC; --card:#fff9f2; --gray:#8A7060; --lg:#E8DDD4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;}
+
+/* ---- SCREENS ---- */
+.screen{display:none;min-height:100vh;animation:fadeUp .35s ease;}
+.screen.active{display:flex;flex-direction:column;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---- LANDING ---- */
+#landing{background:var(--dark);color:#fff;}
+.land-nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.brand-icon{font-size:1.8rem;}
+.brand-name{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--yellow);}
+.brand-tag{font-size:.6rem;color:var(--orange);letter-spacing:.15em;text-transform:uppercase;}
+.land-btns{display:flex;gap:.7rem;}
+.btn{border:none;padding:9px 22px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25);}
+.btn-outline:hover{border-color:var(--yellow);color:var(--yellow);}
+.btn-fill{background:var(--orange);color:#fff;}
+.btn-fill:hover{background:var(--red);transform:translateY(-1px);box-shadow:0 6px 20px rgba(217,43,26,.4);}
+.btn-dark{background:var(--dark);color:#fff;border:1.5px solid rgba(255,255,255,.15);}
+.btn-dark:hover{background:rgba(255,255,255,.08);}
+.btn-yellow{background:var(--yellow);color:var(--dark);}
+.btn-yellow:hover{background:#e09d00;}
+.btn-green{background:#22c55e;color:#fff;}
+.btn-green:hover{background:#16a34a;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-red:hover{background:#b91c1c;}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(242,169,13,.13) 0%,transparent 70%);}
+.hero-badge{display:inline-block;background:rgba(242,92,26,.2);border:1px solid var(--orange);color:var(--orange);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:1.5rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7vw,4.8rem);font-weight:900;line-height:1.06;margin-bottom:1rem;position:relative;}
+.hero h1 span{color:var(--yellow);}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.55);max-width:500px;margin:0 auto 2.5rem;line-height:1.75;}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.hero-cta-big{padding:14px 36px;font-size:1rem;}
+.stats-bar{display:flex;justify-content:center;gap:3rem;padding:2rem;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--yellow);}
+.stat-l{font-size:.75rem;color:rgba(255,255,255,.35);letter-spacing:.05em;margin-top:2px;}
+
+/* ---- AUTH SCREENS ---- */
+.auth-wrap{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+@media(max-width:700px){.auth-wrap{grid-template-columns:1fr;} .auth-side{display:none!important;}}
+.auth-side{background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;text-align:center;position:relative;overflow:hidden;}
+.auth-side::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(242,169,13,.12),transparent 60%);}
+.auth-side-icon{font-size:5rem;margin-bottom:1.5rem;position:relative;}
+.auth-side h2{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;margin-bottom:.8rem;position:relative;}
+.auth-side p{color:rgba(255,255,255,.4);font-size:.9rem;line-height:1.7;max-width:300px;position:relative;}
+.auth-form-side{background:var(--cream);display:flex;align-items:center;justify-content:center;padding:2rem;}
+.auth-box{width:100%;max-width:420px;}
+.auth-box h2{font-family:'Playfair Display',serif;font-size:1.9rem;margin-bottom:.3rem;}
+.auth-sub{color:var(--gray);font-size:.88rem;margin-bottom:1.8rem;}
+.fg{margin-bottom:1rem;}
+.fl{display:block;font-size:.78rem;font-weight:600;color:var(--dark);margin-bottom:5px;letter-spacing:.02em;}
+.fi{width:100%;padding:11px 14px;border:2px solid var(--lg);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.9rem;background:#fff;color:var(--dark);outline:none;transition:border .2s;}
+.fi:focus{border-color:var(--orange);}
+.fi-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+select.fi{cursor:pointer;}
+.submit-btn{width:100%;background:var(--orange);color:#fff;border:none;padding:13px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.98rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:.5rem;}
+.submit-btn:hover{background:var(--red);transform:translateY(-1px);}
+.auth-switch{text-align:center;margin-top:1.2rem;font-size:.84rem;color:var(--gray);}
+.auth-switch a{color:var(--orange);cursor:pointer;font-weight:600;}
+.auth-back{display:inline-flex;align-items:center;gap:6px;color:var(--gray);font-size:.82rem;cursor:pointer;margin-bottom:1.5rem;transition:color .2s;}
+.auth-back:hover{color:var(--orange);}
+.role-sel{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.5rem;}
+.role-card{border:2px solid var(--lg);border-radius:16px;padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;background:#fff;}
+.role-card:hover,.role-card.sel{border-color:var(--orange);background:rgba(242,92,26,.05);}
+.role-card .rc-icon{font-size:2rem;margin-bottom:.5rem;}
+.role-card .rc-title{font-weight:700;font-size:.92rem;}
+.role-card .rc-desc{font-size:.75rem;color:var(--gray);margin-top:2px;}
+.err-msg{background:#fee2e2;color:#dc2626;border-radius:10px;padding:9px 14px;font-size:.82rem;margin-bottom:1rem;display:none;}
+
+/* ---- TOPBAR ---- */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.5rem;background:#fff;border-bottom:1px solid var(--lg);position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.tb-brand{display:flex;align-items:center;gap:8px;}
+.tb-brand-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--dark);}
+.tb-right{display:flex;align-items:center;gap:.8rem;}
+.tb-user{display:flex;align-items:center;gap:8px;background:var(--cream);border:1px solid var(--lg);border-radius:50px;padding:6px 14px 6px 8px;cursor:pointer;}
+.tb-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--yellow));display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;}
+.tb-name{font-size:.82rem;font-weight:600;color:var(--dark);}
+.tb-logout{font-size:.8rem;color:var(--gray);cursor:pointer;transition:color .2s;}
+.tb-logout:hover{color:var(--red);}
+.cart-btn{display:flex;align-items:center;gap:8px;background:var(--dark);color:#fff;border:none;padding:8px 18px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.cart-btn:hover{background:var(--orange);}
+.cart-dot{background:var(--orange);color:#fff;width:20px;height:20px;border-radius:50%;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* ---- CLIENT HOME ---- */
+#clientHome{background:var(--cream);}
+.ch-hero{background:var(--dark);padding:2.5rem 2rem 2rem;color:#fff;text-align:center;}
+.ch-hero h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:.4rem;}
+.ch-hero p{color:rgba(255,255,255,.5);font-size:.88rem;}
+.ch-cats{display:flex;gap:.7rem;padding:1.5rem 1.5rem .5rem;overflow-x:auto;scrollbar-width:none;}
+.ch-cats::-webkit-scrollbar{display:none;}
+.cat-chip{background:#fff;border:2px solid var(--lg);color:var(--dark);padding:7px 16px;border-radius:50px;font-size:.83rem;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.cat-chip.on,.cat-chip:hover{background:var(--orange);border-color:var(--orange);color:#fff;}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;padding:1rem 1.5rem 2rem;}
+.food-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--lg);transition:transform .2s,box-shadow .2s;position:relative;}
+.food-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(26,10,5,.1);}
+.fc-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,#fff3e0,#ffe0c3);}
+.fc-badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:50px;}
+.fc-body{padding:.9rem 1.1rem 1.1rem;}
+.fc-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:3px;}
+.fc-rest{font-size:.75rem;color:var(--gray);margin-bottom:.5rem;}
+.fc-desc{font-size:.78rem;color:var(--gray);line-height:1.5;margin-bottom:.9rem;}
+.fc-footer{display:flex;align-items:center;justify-content:space-between;}
+.fc-price{font-size:1.1rem;font-weight:700;color:var(--orange);}
+.fc-add{background:var(--dark);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.fc-add:hover{background:var(--orange);}
+.fc-rating{font-size:.72rem;color:var(--gray);margin-bottom:.4rem;}
+.stars{color:var(--yellow);}
+
+/* ---- CART SIDEBAR ---- */
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;}
+.cart-overlay.open{display:block;animation:fadeUp .25s ease;}
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:380px;background:#fff;z-index:201;display:flex;flex-direction:column;box-shadow:-4px 0 32px rgba(0,0,0,.15);animation:slideIn .3s ease;}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(max-width:420px){.cart-panel{width:100%;}}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;border-bottom:1px solid var(--lg);}
+.cart-head h3{font-family:'Playfair Display',serif;font-size:1.2rem;}
+.cart-close{background:var(--lg);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem;}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--gray);}
+.cart-empty .ce-icon{font-size:3rem;margin-bottom:.8rem;}
+.ci{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid var(--lg);}
+.ci:last-child{border-bottom:none;}
+.ci-emoji{font-size:2rem;width:52px;height:52px;background:linear-gradient(135deg,#fff3e0,#ffe0c3);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-weight:600;font-size:.88rem;margin-bottom:2px;}
+.ci-price{color:var(--orange);font-weight:700;font-size:.85rem;}
+.ci-ctrl{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.ci-btn{background:var(--lg);border:none;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.9rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background .15s;}
+.ci-btn:hover{background:var(--orange);color:#fff;}
+.ci-qty{font-size:.88rem;font-weight:600;min-width:20px;text-align:center;}
+.ci-del{background:none;border:none;cursor:pointer;color:#dc2626;font-size:.85rem;margin-left:auto;}
+.cart-foot{padding:1.2rem 1.5rem;border-top:1px solid var(--lg);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.ct-label{font-size:.85rem;color:var(--gray);}
+.ct-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--dark);}
+.checkout-btn{width:100%;background:var(--orange);color:#fff;border:none;padding:14px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.checkout-btn:hover{background:var(--red);}
+.checkout-btn:disabled{background:var(--lg);color:var(--gray);cursor:not-allowed;}
+
+/* ---- ORDER SUCCESS ---- */
+#orderSuccess{background:var(--dark);color:#fff;align-items:center;justify-content:center;text-align:center;padding:2rem;}
+.os-icon{font-size:5rem;margin-bottom:1.5rem;animation:bounce .6s ease;}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+#orderSuccess h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--yellow);margin-bottom:.8rem;}
+#orderSuccess p{color:rgba(255,255,255,.5);max-width:400px;margin:0 auto 2rem;line-height:1.7;}
+.track-bar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.5rem;max-width:400px;margin:0 auto 2rem;}
+.track-steps{display:flex;justify-content:space-between;position:relative;}
+.track-steps::before{content:'';position:absolute;top:14px;left:10%;right:10%;height:2px;background:rgba(255,255,255,.1);}
+.ts{text-align:center;position:relative;z-index:1;}
+.ts-dot{width:28px;height:28px;border-radius:50%;margin:0 auto .5rem;display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+.ts-dot.done{background:var(--orange);}
+.ts-dot.pending{background:rgba(255,255,255,.1);}
+.ts-label{font-size:.68rem;color:rgba(255,255,255,.4);}
+
+/* ---- VENDOR HOME ---- */
+#vendorHome{background:var(--cream);}
+.vendor-dash{padding:1.5rem;}
+.vd-welcome{background:var(--dark);color:#fff;border-radius:20px;padding:1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.vd-welcome h2{font-family:'Playfair Display',serif;font-size:1.5rem;}
+.vd-welcome p{color:rgba(255,255,255,.5);font-size:.85rem;margin-top:.2rem;}
+.vd-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.vd-kpi{background:#fff;border-radius:16px;padding:1.2rem;border:1px solid var(--lg);}
+.vk-icon{font-size:1.5rem;margin-bottom:.5rem;}
+.vk-val{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;}
+.vk-label{font-size:.75rem;color:var(--gray);margin-top:1px;}
+.vd-section-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;}
+.vd-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.9rem;margin-bottom:1.5rem;}
+.vp-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--lg);transition:box-shadow .2s;}
+.vp-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);}
+.vp-img{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#fff3e0,#ffe0c3);}
+.vp-body{padding:.7rem .9rem .9rem;}
+.vp-name{font-weight:700;font-size:.88rem;margin-bottom:2px;}
+.vp-price{color:var(--orange);font-weight:700;font-size:.85rem;margin-bottom:.5rem;}
+.vp-actions{display:flex;gap:.4rem;}
+.vp-btn{flex:1;border:none;padding:5px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.vp-edit{background:var(--lg);color:var(--dark);}
+.vp-edit:hover{background:var(--dark);color:#fff;}
+.vp-del{background:#fee2e2;color:#dc2626;}
+.vp-del:hover{background:#dc2626;color:#fff;}
+.add-product-card{background:#fff;border-radius:14px;border:2px dashed var(--lg);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--gray);}
+.add-product-card:hover{border-color:var(--orange);color:var(--orange);background:rgba(242,92,26,.03);}
+.apc-icon{font-size:2rem;margin-bottom:.5rem;}
+.apc-text{font-size:.82rem;font-weight:600;}
+.vd-orders{background:#fff;border-radius:16px;border:1px solid var(--lg);overflow:hidden;}
+.vdo-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--lg);}
+.vdo-head h3{font-family:'Playfair Display',serif;font-size:1rem;}
+.vdo-table{width:100%;border-collapse:collapse;}
+.vdo-table th{background:var(--cream);color:var(--gray);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;text-align:left;}
+.vdo-table td{padding:10px 14px;font-size:.83rem;border-bottom:1px solid var(--lg);}
+.vdo-table tr:last-child td{border-bottom:none;}
+.s-pending{background:#fef9c3;color:#ca8a04;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:50px;}
+.s-transit{background:#fff7ed;color:#ea580c;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:50px;}
+.s-done{background:#dcfce7;color:#16a34a;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:50px;}
+
+/* ---- MODAL ---- */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(26,10,5,.6);z-index:300;align-items:center;justify-content:center;padding:1rem;}
+.modal-bg.open{display:flex;animation:fadeUp .25s ease;}
+.modal{background:var(--cream);border-radius:20px;padding:2rem;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;position:relative;}
+.modal-close{position:absolute;top:.9rem;right:.9rem;background:var(--lg);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.3rem;}
+.modal-sub{color:var(--gray);font-size:.84rem;margin-bottom:1.5rem;}
+
+/* ---- ADMIN ---- */
+#adminPanel{flex-direction:row;background:var(--dark2);display:none;}
+#adminPanel.active{display:flex;}
+.adm-sidebar{width:220px;background:var(--card-dark);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;padding:1.2rem 0;flex-shrink:0;}
+.adm-logo{padding:0 1.2rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:.8rem;}
+.adm-logo-t{font-family:'Playfair Display',serif;color:var(--yellow);font-size:1rem;}
+.adm-logo-s{font-size:.6rem;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;}
+.adm-menu{flex:1;}
+.adm-item{display:flex;align-items:center;gap:10px;padding:10px 1.2rem;color:rgba(255,255,255,.45);cursor:pointer;font-size:.83rem;font-weight:500;transition:all .2s;border-left:3px solid transparent;}
+.adm-item:hover{color:#fff;background:rgba(255,255,255,.03);}
+.adm-item.on{color:var(--orange);border-left-color:var(--orange);background:rgba(242,92,26,.07);}
+.adm-foot{padding:.8rem 1.2rem;border-top:1px solid rgba(255,255,255,.06);}
+.adm-exit{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.4);padding:8px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.78rem;cursor:pointer;transition:all .2s;}
+.adm-exit:hover{background:rgba(217,43,26,.15);color:#f87171;}
+.adm-main{flex:1;overflow-y:auto;}
+.adm-topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:var(--dark2);z-index:10;}
+.adm-title{font-family:'Playfair Display',serif;color:#fff;font-size:1.3rem;}
+.adm-content{padding:1.5rem;}
+.adm-section{display:none;}
+.adm-section.on{display:block;animation:fadeUp .3s ease;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.kpi{background:var(--card-dark);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.2rem;}
+.kpi-ico{font-size:1.4rem;margin-bottom:.4rem;}
+.kpi-v{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:#fff;}
+.kpi-l{font-size:.72rem;color:rgba(255,255,255,.3);margin-top:1px;}
+.kpi-t{font-size:.72rem;color:#4ade80;font-weight:600;margin-top:4px;}
+.adm-card{background:var(--card-dark);border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;margin-bottom:1.2rem;}
+.adm-card-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.06);}
+.adm-card-title{color:#fff;font-weight:600;font-size:.88rem;}
+.adm-badge{background:rgba(242,92,26,.2);color:var(--orange);font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:50px;}
+.adm-table{width:100%;border-collapse:collapse;}
+.adm-table th{background:rgba(255,255,255,.02);color:rgba(255,255,255,.3);font-size:.67rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:9px 14px;text-align:left;}
+.adm-table td{padding:10px 14px;font-size:.8rem;color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.04);}
+.adm-table tr:last-child td{border-bottom:none;}
+.adm-table tr:hover td{background:rgba(255,255,255,.02);}
+.ua{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--yellow));display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;margin-right:6px;vertical-align:middle;}
+.b-active{background:rgba(74,222,128,.12);color:#4ade80;font-size:.68rem;font-weight:600;padding:3px 8px;border-radius:50px;}
+.b-inactive{background:rgba(255,255,255,.07);color:rgba(255,255,255,.3);font-size:.68rem;font-weight:600;padding:3px 8px;border-radius:50px;}
+.b-suspended{background:rgba(248,113,113,.12);color:#f87171;font-size:.68rem;font-weight:600;padding:3px 8px;border-radius:50px;}
+.adm-act-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.45);padding:3px 9px;border-radius:6px;font-size:.7rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;margin-right:3px;}
+.adm-act-btn:hover{background:rgba(242,92,26,.15);color:var(--orange);border-color:var(--orange);}
+.adm-act-btn.danger:hover{background:rgba(248,113,113,.15);color:#f87171;border-color:#f87171;}
+
+/* ---- ADMIN LOGIN ---- */
+#adminLogin{background:var(--dark2);align-items:center;justify-content:center;}
+.alog-box{background:var(--card-dark);border:1px solid rgba(242,92,26,.25);border-radius:20px;padding:2.5rem;width:100%;max-width:380px;text-align:center;}
+.alog-icon{font-size:2.8rem;margin-bottom:1rem;}
+.alog-box h2{font-family:'Playfair Display',serif;color:var(--yellow);font-size:1.6rem;margin-bottom:.3rem;}
+.alog-box p{color:rgba(255,255,255,.35);font-size:.82rem;margin-bottom:1.8rem;}
+.adm-input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:11px 14px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;margin-bottom:.9rem;transition:border .2s;}
+.adm-input:focus{border-color:var(--orange);}
+.adm-input::placeholder{color:rgba(255,255,255,.2);}
+.adm-login-btn{width:100%;background:var(--orange);color:#fff;border:none;padding:12px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s;}
+.adm-login-btn:hover{background:var(--red);}
+.adm-hint{color:rgba(255,255,255,.2);font-size:.72rem;margin-top:.8rem;}
+.adm-err{color:#f87171;font-size:.78rem;margin-top:-.4rem;margin-bottom:.6rem;display:none;}
+
+/* ---- TOAST ---- */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:10px 20px;border-radius:50px;font-size:.84rem;font-weight:500;z-index:999;transition:transform .3s;border:1px solid rgba(255,255,255,.1);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ---- SETTINGS ---- */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:600px){.settings-grid{grid-template-columns:1fr;}}
+.scard{background:var(--card-dark);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.2rem;}
+.scard h3{color:#fff;font-size:.88rem;font-weight:600;margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1px solid rgba(255,255,255,.05);}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:6px 0;}
+.srow-label{color:rgba(255,255,255,.55);font-size:.8rem;}
+.tog{width:38px;height:20px;background:rgba(255,255,255,.1);border-radius:10px;position:relative;cursor:pointer;transition:background .2s;}
+.tog.on{background:var(--orange);}
+.tog::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:3px;left:3px;transition:transform .2s;}
+.tog.on::after{transform:translateX(18px);}
+
+/* ---- BAR CHART ---- */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px;margin-top:.5rem;}
+.bc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bc-bar{width:100%;background:linear-gradient(180deg,var(--orange),var(--red));border-radius:3px 3px 0 0;transition:opacity .2s;}
+.bc-bar:hover{opacity:.8;}
+.bc-label{color:rgba(255,255,255,.3);font-size:.6rem;}
+.bc-val{color:rgba(255,255,255,.45);font-size:.58rem;}
+
+/* ---- PRODUCT IMAGE UPLOAD ---- */
+.img-upload-area{border:2px dashed var(--lg);border-radius:12px;padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;background:#fff;}
+.img-upload-area:hover{border-color:var(--orange);background:rgba(242,92,26,.03);}
+.img-upload-area.has-img{border-color:var(--orange);padding:0;}
+.img-preview{width:100%;height:160px;object-fit:cover;border-radius:10px;display:none;}
+.img-upload-area.has-img .img-preview{display:block;}
+.img-upload-area.has-img .img-placeholder{display:none;}
+.img-placeholder{pointer-events:none;}
+.img-placeholder .ip-icon{font-size:2rem;margin-bottom:.4rem;}
+.img-placeholder p{font-size:.8rem;color:var(--gray);}
+.img-placeholder span{font-size:.72rem;color:var(--orange);font-weight:600;}
+.img-upload-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.img-change-btn{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;display:none;}
+.img-upload-area.has-img .img-change-btn{display:block;}
+
+/* ---- FC IMG REAL PHOTO ---- */
+.fc-img img{width:100%;height:100%;object-fit:cover;}
+
+/* ---- VENDOR PRODUCT CARD WITH PHOTO ---- */
+.vp-img img{width:100%;height:100%;object-fit:cover;}
+
+/* ---- YAPE MODAL ---- */
+.yape-modal-content{text-align:center;}
+.yape-logo{width:72px;height:72px;background:linear-gradient(135deg,#6d28d9,#7c3aed);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.8rem;color:#fff;font-weight:900;letter-spacing:-1px;}
+.yape-number{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#6d28d9;letter-spacing:.05em;margin:.5rem 0;}
+.yape-name{font-size:.88rem;color:var(--gray);margin-bottom:1.5rem;}
+.yape-amount{background:linear-gradient(135deg,#fef9c3,#fff7ed);border:2px solid var(--yellow);border-radius:14px;padding:1rem;margin-bottom:1.5rem;}
+.yape-amount-label{font-size:.75rem;color:var(--gray);margin-bottom:.2rem;}
+.yape-amount-val{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--orange);}
+.yape-steps{text-align:left;background:var(--cream);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.5rem;font-size:.82rem;color:var(--gray);line-height:2;}
+.yape-steps strong{color:var(--dark);}
+.voucher-upload{border:2px dashed #c4b5fd;border-radius:12px;padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;background:#faf5ff;position:relative;}
+.voucher-upload:hover{border-color:#7c3aed;background:#f3e8ff;}
+.voucher-upload.has-img{border-color:#7c3aed;padding:0;}
+.voucher-preview{width:100%;max-height:200px;object-fit:cover;border-radius:10px;display:none;}
+.voucher-upload.has-img .voucher-preview{display:block;}
+.voucher-upload.has-img .voucher-placeholder{display:none;}
+.voucher-placeholder .vp-icon{font-size:1.8rem;margin-bottom:.4rem;}
+.voucher-placeholder p{font-size:.8rem;color:#7c3aed;font-weight:600;}
+.voucher-placeholder span{font-size:.72rem;color:var(--gray);}
+.voucher-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.send-voucher-btn{width:100%;background:linear-gradient(135deg,#6d28d9,#7c3aed);color:#fff;border:none;padding:13px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:1rem;transition:all .2s;}
+.send-voucher-btn:hover{background:#5b21b6;}
+.send-voucher-btn:disabled{background:var(--lg);color:var(--gray);cursor:not-allowed;}
+
+/* ---- VENDOR YAPE SETTINGS ---- */
+.yape-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ede9fe,#f3e8ff);border:1px solid #c4b5fd;border-radius:50px;padding:5px 14px;font-size:.8rem;font-weight:600;color:#6d28d9;margin-top:.5rem;}
+
+/* ---- PASSWORD FIELD WITH TOGGLE ---- */
+.pass-wrap{position:relative;}
+.pass-wrap .fi{padding-right:44px;}
+.pass-eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--gray);line-height:1;padding:2px;transition:color .15s;}
+.pass-eye:hover{color:var(--orange);}
+
+@media(max-width:600px){
+  .fi-row{grid-template-columns:1fr;}
+  .adm-sidebar{display:none;}
+  .vd-kpis{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== LANDING ==================== -->
+<div id="landing" class="screen active">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--dark);text-align:center;padding:2rem;position:relative;overflow:hidden;">
+    <!-- background glow -->
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 40%,rgba(242,169,13,.11) 0%,transparent 70%);pointer-events:none;"></div>
+    <!-- Logo -->
+    <div style="position:relative;margin-bottom:2.5rem;">
+      <div style="font-size:5rem;margin-bottom:.8rem;filter:drop-shadow(0 0 32px rgba(242,92,26,.4));">🌶️</div>
+      <div style="font-family:'Playfair Display',serif;font-size:clamp(2.4rem,8vw,4rem);font-weight:900;color:#fff;line-height:1.05;letter-spacing:-.01em;">El Charapita</div>
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-top:.4rem;">Delivery Amazónico</div>
+    </div>
+    <!-- Tagline -->
+    <p style="color:rgba(255,255,255,.38);font-size:.95rem;max-width:340px;line-height:1.7;margin-bottom:3rem;position:relative;">Sabor auténtico de la selva peruana, directo a tu puerta 🌿</p>
+    <!-- CTA buttons -->
+    <div style="display:flex;flex-direction:column;gap:.9rem;width:100%;max-width:300px;position:relative;">
+      <button class="btn btn-fill" style="padding:15px;font-size:1rem;border-radius:14px;" onclick="go('registerScreen')">Crear cuenta gratis</button>
+      <button class="btn btn-outline" style="padding:15px;font-size:1rem;border-radius:14px;" onclick="go('loginScreen')">Iniciar sesión</button>
+      <button onclick="go('adminLogin')" style="background:none;border:none;color:rgba(255,255,255,.2);font-size:.72rem;cursor:pointer;margin-top:.4rem;font-family:'DM Sans',sans-serif;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.5)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">⚙️ Acceso administrador</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REGISTER ==================== -->
+<div id="registerScreen" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-side">
+      <div class="auth-side-icon">🌶️</div>
+      <h2>Únete a El Charapita</h2>
+      <p>La comunidad de sabor amazónico más grande del Perú. Clientes y vendedores en un solo lugar.</p>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-box">
+        <span class="auth-back" onclick="go('landing')">← Volver</span>
+        <h2>Crear cuenta</h2>
+        <p class="auth-sub">¿Cómo quieres usar El Charapita?</p>
+        <div class="role-sel" id="roleSel">
+          <div class="role-card sel" id="rc-client" onclick="selectRole('client')">
+            <div class="rc-icon">🛍️</div>
+            <div class="rc-title">Soy Cliente</div>
+            <div class="rc-desc">Quiero pedir comida</div>
+          </div>
+          <div class="role-card" id="rc-vendor" onclick="selectRole('vendor')">
+            <div class="rc-icon">🍴</div>
+            <div class="rc-title">Soy Vendedor</div>
+            <div class="rc-desc">Quiero vender comida</div>
+          </div>
+        </div>
+        <div class="err-msg" id="regErr"></div>
+        <!-- CLIENT FIELDS -->
+        <div id="clientFields">
+          <div class="fi-row"><div class="fg"><label class="fl">Nombre</label><input class="fi" id="cNombre" placeholder="Juan"></div><div class="fg"><label class="fl">Apellido</label><input class="fi" id="cApellido" placeholder="Pérez"></div></div>
+          <div class="fg"><label class="fl">Correo electrónico</label><input class="fi" id="cEmail" type="email" placeholder="tucorreo@email.com"></div>
+          <div class="fg"><label class="fl">Teléfono</label><input class="fi" id="cTel" placeholder="+51 900 000 000"></div>
+          <div class="fg"><label class="fl">Dirección de entrega</label><input class="fi" id="cDir" placeholder="Jr. Los Andes 123, Iquitos"></div>
+          <div class="fg"><label class="fl">Contraseña</label><div class="pass-wrap"><input class="fi" id="cPass" type="password" placeholder="Mín. 6 caracteres"><button type="button" class="pass-eye" onclick="togglePass('cPass',this)" title="Ver contraseña">👁️</button></div></div>
+        </div>
+        <!-- VENDOR FIELDS -->
+        <div id="vendorFields" style="display:none">
+          <div class="fg"><label class="fl">Nombre del restaurante</label><input class="fi" id="vNombre" placeholder="Ej. La Patarashca"></div>
+          <div class="fi-row"><div class="fg"><label class="fl">Tu nombre</label><input class="fi" id="vContacto" placeholder="María"></div><div class="fg"><label class="fl">Teléfono</label><input class="fi" id="vTel" placeholder="+51 900 000 000"></div></div>
+          <div class="fg"><label class="fl">Correo</label><input class="fi" id="vEmail" type="email" placeholder="restaurante@email.com"></div>
+          <div class="fg"><label class="fl">Dirección del local</label><input class="fi" id="vDir" placeholder="Jr. Próspero 456, Iquitos"></div>
+          <div class="fg"><label class="fl">Categoría</label><select class="fi" id="vCat"><option value="amazonica">🌿 Amazónica</option><option value="criolla">🥘 Criolla</option><option value="rapida">🍔 Comida rápida</option><option value="postres">🍰 Postres y bebidas</option></select></div>
+          <div class="fg"><label class="fl">📱 Número Yape (para cobros)</label><input class="fi" id="vYape" placeholder="Ej. 987654321" maxlength="9"></div>
+          <div class="fg"><label class="fl">Contraseña</label><div class="pass-wrap"><input class="fi" id="vPass" type="password" placeholder="Mín. 6 caracteres"><button type="button" class="pass-eye" onclick="togglePass('vPass',this)" title="Ver contraseña">👁️</button></div></div>
+        </div>
+        <button class="submit-btn" onclick="doRegister()">Crear mi cuenta →</button>
+        <div class="auth-switch">¿Ya tienes cuenta? <a onclick="go('loginScreen')">Inicia sesión</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LOGIN ==================== -->
+<div id="loginScreen" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-side">
+      <div class="auth-side-icon">🌶️</div>
+      <h2>Bienvenido de vuelta</h2>
+      <p>Accede a tu cuenta y disfruta del mejor sabor amazónico a domicilio.</p>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-box">
+        <span class="auth-back" onclick="go('landing')">← Volver</span>
+        <h2>Iniciar sesión</h2>
+        <p class="auth-sub">Ingresa tu correo y contraseña</p>
+        <div class="err-msg" id="loginErr"></div>
+        <div class="fg"><label class="fl">Correo electrónico</label><input class="fi" id="lEmail" type="email" placeholder="tucorreo@email.com"></div>
+        <div class="fg"><label class="fl">Contraseña</label><div class="pass-wrap"><input class="fi" id="lPass" type="password" placeholder="Tu contraseña" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" class="pass-eye" onclick="togglePass('lPass',this)" title="Ver contraseña">👁️</button></div></div>
+        <button class="submit-btn" onclick="doLogin()">Ingresar →</button>
+        <div class="auth-switch">¿No tienes cuenta? <a onclick="go('registerScreen')">Regístrate gratis</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CLIENT HOME ==================== -->
+<div id="clientHome" class="screen">
+  <div class="topbar">
+    <div class="tb-brand"><span style="font-size:1.4rem">🌶️</span><div class="tb-brand-name">El Charapita</div></div>
+    <div class="tb-right">
+      <button class="cart-btn" onclick="openCart()">🛒 Carrito <div class="cart-dot" id="cartCount">0</div></button>
+      <div class="tb-user"><div class="tb-avatar" id="clientAvatar">?</div><span class="tb-name" id="clientName">Usuario</span></div>
+      <span class="tb-logout" onclick="logout()">Salir</span>
+    </div>
+  </div>
+  <div id="clientHome-body">
+    <div class="ch-hero">
+      <h2>¿Qué quieres comer hoy? 🌿</h2>
+      <p id="clientGreet">Bienvenido. Explora nuestro menú y haz tu pedido.</p>
+    </div>
+    <div class="ch-cats">
+      <div class="cat-chip on" onclick="filterMenu(this,'all')">Todos</div>
+      <div class="cat-chip" onclick="filterMenu(this,'amazonica')">🌿 Amazónica</div>
+      <div class="cat-chip" onclick="filterMenu(this,'criolla')">🥘 Criolla</div>
+      <div class="cat-chip" onclick="filterMenu(this,'bebidas')">🥤 Bebidas</div>
+      <div class="cat-chip" onclick="filterMenu(this,'postres')">🍮 Postres</div>
+    </div>
+    <div class="food-grid" id="foodGrid"></div>
+  </div>
+</div>
+
+<!-- ==================== ORDER SUCCESS ==================== -->
+<div id="orderSuccess" class="screen">
+  <div class="os-icon">✅</div>
+  <h2>¡Pedido realizado!</h2>
+  <p>Tu pedido está siendo preparado con el mejor sabor amazónico. Llegarás pronto.</p>
+  <div class="track-bar">
+    <div class="track-steps">
+      <div class="ts"><div class="ts-dot done">✓</div><div class="ts-label">Confirmado</div></div>
+      <div class="ts"><div class="ts-dot done" id="ts2">⏳</div><div class="ts-label">Preparando</div></div>
+      <div class="ts"><div class="ts-dot pending" id="ts3">🛵</div><div class="ts-label">En camino</div></div>
+      <div class="ts"><div class="ts-dot pending" id="ts4">🏠</div><div class="ts-label">Entregado</div></div>
+    </div>
+  </div>
+  <div id="orderSummary" style="max-width:400px;margin:0 auto 2rem;color:rgba(255,255,255,.6);font-size:.88rem;line-height:1.8;"></div>
+  <button class="btn btn-fill" style="padding:12px 32px" onclick="go('clientHome')">Seguir comprando</button>
+</div>
+
+<!-- ==================== VENDOR HOME ==================== -->
+<div id="vendorHome" class="screen">
+  <div class="topbar">
+    <div class="tb-brand"><span style="font-size:1.4rem">🌶️</span><div class="tb-brand-name">Panel Vendedor</div></div>
+    <div class="tb-right">
+      <div class="tb-user"><div class="tb-avatar" id="vendorAvatar" style="background:linear-gradient(135deg,#16a34a,#22c55e)">?</div><span class="tb-name" id="vendorRestName">Mi Restaurante</span></div>
+      <span class="tb-logout" onclick="logout()">Salir</span>
+    </div>
+  </div>
+  <div class="vendor-dash">
+    <div class="vd-welcome">
+      <div><h2 id="vendorWelcome">¡Hola, vendedor! 👋</h2><p id="vendorCity">Gestiona tu restaurante</p>
+        <div id="vendorYapeBadge" class="yape-badge" style="display:none">📱 Yape: <span id="vendorYapeNum"></span></div>
+      </div>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <button class="btn btn-dark" style="font-size:.8rem" onclick="openYapeSettings()">📱 Configurar Yape</button>
+        <button class="btn btn-fill" onclick="openAddProduct()">+ Agregar plato</button>
+      </div>
+    </div>
+    <div class="vd-kpis">
+      <div class="vd-kpi"><div class="vk-icon">🛒</div><div class="vk-val" id="vk-orders">0</div><div class="vk-label">Pedidos hoy</div></div>
+      <div class="vd-kpi"><div class="vk-icon">💰</div><div class="vk-val" id="vk-income">S/. 0</div><div class="vk-label">Ingresos hoy</div></div>
+      <div class="vd-kpi"><div class="vk-icon">🍽️</div><div class="vk-val" id="vk-products">0</div><div class="vk-label">Platos en menú</div></div>
+      <div class="vd-kpi"><div class="vk-icon">⭐</div><div class="vk-val">4.8</div><div class="vk-label">Calificación</div></div>
+    </div>
+    <div class="vd-section-title">
+      <span>Mis platos en menú</span>
+    </div>
+    <div class="vd-products" id="vendorProductsGrid"></div>
+    <div class="vd-section-title" style="margin-top:1.5rem"><span>Pedidos recientes</span></div>
+    <div class="vd-orders">
+      <div class="vdo-head"><h3>Pedidos de hoy</h3><span id="vOrderCount" style="font-size:.8rem;color:var(--gray)">0 pedidos</span></div>
+      <div style="overflow-x:auto"><table class="vdo-table"><thead><tr><th>#Pedido</th><th>Cliente</th><th>Platos</th><th>Total</th><th>Comprobante</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="vendorOrdersBody"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN LOGIN ==================== -->
+<div id="adminLogin" class="screen">
+  <div class="alog-box">
+    <div class="alog-icon">🛡️</div>
+    <h2>Panel Admin</h2>
+    <p>Acceso exclusivo para administradores</p>
+    <input class="adm-input" id="admUser" placeholder="Usuario" type="text">
+    <input class="adm-input" id="admPass" placeholder="Contraseña" type="password" onkeydown="if(event.key==='Enter')doAdminLogin()">
+    <div class="adm-err" id="admErr">❌ Credenciales incorrectas</div>
+    <button class="adm-login-btn" onclick="doAdminLogin()">Acceder →</button>
+    <div class="adm-hint">Demo: admin / charapita2025</div>
+    <button onclick="go('landing')" style="background:none;border:none;color:rgba(255,255,255,.25);font-size:.75rem;margin-top:1rem;cursor:pointer;">← Volver al sitio</button>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div id="adminPanel" class="screen" style="min-height:100vh;">
+  <div class="adm-sidebar">
+    <div class="adm-logo"><div style="font-size:1.2rem;margin-bottom:3px">🌶️</div><div class="adm-logo-t">El Charapita</div><div class="adm-logo-s">Admin</div></div>
+    <div class="adm-menu">
+      <div class="adm-item on" onclick="admSec(this,'adm-dashboard')">📊 Dashboard</div>
+      <div class="adm-item" onclick="admSec(this,'adm-clientes')">👥 Clientes</div>
+      <div class="adm-item" onclick="admSec(this,'adm-vendedores')">🍴 Vendedores</div>
+      <div class="adm-item" onclick="admSec(this,'adm-pedidos')">🛒 Pedidos</div>
+      <div class="adm-item" onclick="admSec(this,'adm-productos')">🍽️ Productos</div>
+      <div class="adm-item" onclick="admSec(this,'adm-config')">⚙️ Config</div>
+    </div>
+    <div class="adm-foot"><button class="adm-exit" onclick="go('landing')">← Salir</button></div>
+  </div>
+  <div class="adm-main">
+    <div class="adm-topbar">
+      <div class="adm-title" id="admPageTitle">Dashboard</div>
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <span style="color:rgba(255,255,255,.4);font-size:.8rem">Administrador</span>
+        <div style="width:32px;height:32px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.85rem">A</div>
+      </div>
+    </div>
+    <div class="adm-content">
+
+      <!-- DASHBOARD -->
+      <div class="adm-section on" id="adm-dashboard">
+        <div class="kpi-grid" id="admKpis"></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1.2rem;">
+          <div class="adm-card" style="padding:1.2rem;">
+            <div style="color:#fff;font-weight:600;font-size:.88rem;margin-bottom:.8rem;">📊 Ventas últimos 7 días (S/.)</div>
+            <div class="bar-chart">
+              <div class="bc-col"><div class="bc-val">3.1k</div><div class="bc-bar" style="height:55px"></div><div class="bc-label">Lun</div></div>
+              <div class="bc-col"><div class="bc-val">4.2k</div><div class="bc-bar" style="height:70px"></div><div class="bc-label">Mar</div></div>
+              <div class="bc-col"><div class="bc-val">3.8k</div><div class="bc-bar" style="height:63px"></div><div class="bc-label">Mié</div></div>
+              <div class="bc-col"><div class="bc-val">5.1k</div><div class="bc-bar" style="height:85px"></div><div class="bc-label">Jue</div></div>
+              <div class="bc-col"><div class="bc-val">6.4k</div><div class="bc-bar" style="height:100px;background:linear-gradient(180deg,var(--yellow),var(--orange))"></div><div class="bc-label">Vie</div></div>
+              <div class="bc-col"><div class="bc-val">5.9k</div><div class="bc-bar" style="height:93px"></div><div class="bc-label">Sáb</div></div>
+              <div class="bc-col"><div class="bc-val">4.7k</div><div class="bc-bar" style="height:78px"></div><div class="bc-label">Dom</div></div>
+            </div>
+          </div>
+          <div class="adm-card" style="padding:1.2rem;">
+            <div style="color:#fff;font-weight:600;font-size:.88rem;margin-bottom:.8rem;">👥 Usuarios registrados</div>
+            <div id="admUserStats" style="color:rgba(255,255,255,.5);font-size:.82rem;line-height:2.2;"></div>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head"><div class="adm-card-title">🕐 Actividad reciente</div></div>
+          <div id="admActivity" style="padding:.5rem 1.2rem 1rem;"></div>
+        </div>
+      </div>
+
+      <!-- CLIENTES -->
+      <div class="adm-section" id="adm-clientes">
+        <div class="adm-card">
+          <div class="adm-card-head"><div class="adm-card-title">Todos los clientes</div><div class="adm-badge" id="admClientCount">0 clientes</div></div>
+          <div style="overflow-x:auto">
+            <table class="adm-table"><thead><tr><th>Cliente</th><th>Correo</th><th>Teléfono</th><th>Dirección</th><th>Registro</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="admClientsBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VENDEDORES -->
+      <div class="adm-section" id="adm-vendedores">
+        <div class="adm-card">
+          <div class="adm-card-head"><div class="adm-card-title">Todos los vendedores</div><div class="adm-badge" id="admVendorCount">0 vendedores</div></div>
+          <div style="overflow-x:auto">
+            <table class="adm-table"><thead><tr><th>Restaurante</th><th>Contacto</th><th>Correo</th><th>Dirección</th><th>Categoría</th><th>Platos</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="admVendorsBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEDIDOS -->
+      <div class="adm-section" id="adm-pedidos">
+        <div class="adm-card">
+          <div class="adm-card-head"><div class="adm-card-title">Todos los pedidos</div><div class="adm-badge" id="admOrderCount">0 pedidos</div></div>
+          <div style="overflow-x:auto">
+            <table class="adm-table"><thead><tr><th>#Pedido</th><th>Cliente</th><th>Restaurante</th><th>Total</th><th>Estado</th><th>Hora</th></tr></thead>
+            <tbody id="admOrdersBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTOS -->
+      <div class="adm-section" id="adm-productos">
+        <div class="adm-card">
+          <div class="adm-card-head"><div class="adm-card-title">Todos los productos</div><div class="adm-badge" id="admProductCount">0 productos</div></div>
+          <div style="overflow-x:auto">
+            <table class="adm-table"><thead><tr><th>Producto</th><th>Restaurante</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="admProductsBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIG -->
+      <div class="adm-section" id="adm-config">
+        <div class="settings-grid">
+          <div class="scard"><h3>🔔 Notificaciones</h3>
+            <div class="srow"><div class="srow-label">Nuevo cliente</div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="srow"><div class="srow-label">Nuevo vendedor</div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="srow"><div class="srow-label">Pedido cancelado</div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="scard"><h3>🚀 Operaciones</h3>
+            <div class="srow"><div class="srow-label">Aceptar registros</div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="srow"><div class="srow-label">Modo mantenimiento</div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+            <div class="srow"><div class="srow-label">Verificar vendedores</div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="scard"><h3>💳 Comisiones</h3>
+            <div class="srow"><div class="srow-label">Comisión por pedido</div><div style="color:var(--orange);font-weight:700;font-size:.85rem">12%</div></div>
+            <div class="srow"><div class="srow-label">Delivery mínimo</div><div style="color:rgba(255,255,255,.55);font-size:.82rem">S/. 3.50</div></div>
+            <div class="srow"><div class="srow-label">Pedido mínimo</div><div style="color:rgba(255,255,255,.55);font-size:.82rem">S/. 10.00</div></div>
+          </div>
+          <div class="scard"><h3>🔐 Seguridad</h3>
+            <div class="srow"><div class="srow-label">Auth 2 pasos</div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="srow"><div class="srow-label">Log de accesos</div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+        </div>
+        <div style="margin-top:1.2rem;text-align:center">
+          <button class="btn btn-fill" style="padding:11px 28px" onclick="toast('✅ Configuración guardada')">Guardar cambios</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CART SIDEBAR ==================== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel" style="display:none">
+  <div class="cart-head">
+    <h3>🛒 Tu carrito</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><div class="ct-label">Total del pedido</div><div class="ct-val" id="cartTotal">S/. 0.00</div></div>
+    <div style="display:flex;gap:.6rem;margin-bottom:.8rem;">
+      <div class="fg" style="flex:1;margin:0"><input class="fi" id="cartDir" placeholder="📍 Dirección de entrega"></div>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="doCheckout()">Confirmar pedido →</button>
+  </div>
+</div>
+
+<!-- ==================== YAPE SETTINGS MODAL ==================== -->
+<div class="modal-bg" id="yapeSettingsModal">
+  <div class="modal" style="max-width:380px;">
+    <button class="modal-close" onclick="closeModal('yapeSettingsModal')">✕</button>
+    <div style="text-align:center;margin-bottom:1.2rem;">
+      <div style="width:60px;height:60px;background:linear-gradient(135deg,#6d28d9,#7c3aed);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-size:1.5rem;color:#fff;font-weight:900;">Y</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.2rem;">Configurar Yape</h2>
+      <p style="color:var(--gray);font-size:.83rem;">Tus clientes verán este número para pagarte</p>
+    </div>
+    <div class="fg"><label class="fl">Nombre en Yape</label><input class="fi" id="yapeOwnerName" placeholder="Nombre que aparece en tu Yape"></div>
+    <div class="fg"><label class="fl">Número de celular Yape</label><input class="fi" id="yapeOwnerNum" placeholder="987654321" maxlength="9" type="tel"></div>
+    <button class="submit-btn" style="background:linear-gradient(135deg,#6d28d9,#7c3aed)" onclick="saveYapeSettings()">Guardar número Yape →</button>
+  </div>
+</div>
+
+<!-- ==================== ADD PRODUCT MODAL ==================== -->
+<div class="modal-bg" id="addProductModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addProductModal')">✕</button>
+    <h2 id="addProdTitle">Agregar plato</h2>
+    <p class="modal-sub">Completa los datos de tu plato para que aparezca en el menú</p>
+    <div class="err-msg" id="prodErr"></div>
+    <div class="fg">
+      <label class="fl">Foto del plato</label>
+      <div class="img-upload-area" id="imgUploadArea">
+        <input type="file" class="img-upload-input" id="pImgInput" accept="image/*" onchange="handleProductImg(event)">
+        <img class="img-preview" id="pImgPreview" alt="preview">
+        <div class="img-placeholder">
+          <div class="ip-icon">📷</div>
+          <p>Haz clic para subir una foto</p>
+          <span>JPG, PNG, WEBP · máx 5MB</span>
+        </div>
+        <button type="button" class="img-change-btn" onclick="document.getElementById('pImgInput').click()">Cambiar foto</button>
+      </div>
+    </div>
+    <div class="fg"><label class="fl">Nombre del plato</label><input class="fi" id="pName" placeholder="Ej. Juane de Gallina"></div>
+    <div class="fg"><label class="fl">Descripción</label><input class="fi" id="pDesc" placeholder="Breve descripción del plato"></div>
+    <div class="fi-row">
+      <div class="fg"><label class="fl">Precio (S/.)</label><input class="fi" id="pPrice" type="number" placeholder="18" min="1"></div>
+      <div class="fg"><label class="fl">Categoría</label><select class="fi" id="pCat"><option value="amazonica">🌿 Amazónica</option><option value="criolla">🥘 Criolla</option><option value="bebidas">🥤 Bebidas</option><option value="postres">🍮 Postres</option></select></div>
+    </div>
+    <div class="fg"><label class="fl">Emoji / ícono</label><input class="fi" id="pEmoji" placeholder="🫕 (copia un emoji aquí)"></div>
+    <button class="submit-btn" onclick="saveProduct()">Guardar plato →</button>
+  </div>
+</div>
+
+<!-- ==================== VOUCHER VIEWER MODAL ==================== -->
+<div class="modal-bg" id="voucherViewModal">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal-close" onclick="closeModal('voucherViewModal')">✕</button>
+    <div style="text-align:center;margin-bottom:1.2rem;">
+      <div style="width:52px;height:52px;background:linear-gradient(135deg,#6d28d9,#7c3aed);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-size:1.3rem;color:#fff;font-weight:900;">Y</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.2rem;">Comprobante de Pago</h2>
+      <p style="color:var(--gray);font-size:.83rem;" id="voucherViewOrderId">Pedido #0000</p>
+    </div>
+    <!-- Order details -->
+    <div id="voucherViewDetails" style="background:var(--cream);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:1rem;font-size:.83rem;line-height:2;color:var(--dark);"></div>
+    <!-- Voucher image -->
+    <div style="border:2px solid #c4b5fd;border-radius:14px;overflow:hidden;margin-bottom:1.2rem;background:#faf5ff;">
+      <div style="background:linear-gradient(135deg,#6d28d9,#7c3aed);padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;">
+        <span style="color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">📲 Captura Yape del cliente</span>
+      </div>
+      <img id="voucherViewImg" src="" alt="comprobante" style="width:100%;max-height:320px;object-fit:contain;display:block;background:#f3e8ff;">
+    </div>
+    <!-- Action buttons -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;">
+      <button id="voucherApproveBtn" onclick="approveFromModal()" style="background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border:none;padding:12px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;">✅ Aprobar pedido</button>
+      <button onclick="rejectFromModal()" style="background:#fee2e2;color:#dc2626;border:none;padding:12px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;">❌ Rechazar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== YAPE PAYMENT MODAL ==================== -->
+<div class="modal-bg" id="yapeModal">
+  <div class="modal" style="max-width:400px;">
+    <button class="modal-close" onclick="closeModal('yapeModal')">✕</button>
+    <div class="yape-modal-content">
+      <div class="yape-logo">Y</div>
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:.12em;color:#6d28d9;text-transform:uppercase;margin-bottom:.3rem;">Pago con Yape</div>
+      <div id="yapeVendorName" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:.2rem;"></div>
+      <div class="yape-number" id="yapeNumber">000 000 000</div>
+      <div class="yape-name" id="yapeName">Nombre del vendedor</div>
+      <div class="yape-amount">
+        <div class="yape-amount-label">Monto a pagar</div>
+        <div class="yape-amount-val" id="yapeTotal">S/. 0.00</div>
+      </div>
+      <div class="yape-steps">
+        <strong>¿Cómo pagar?</strong><br>
+        1. Abre tu app Yape 📱<br>
+        2. Ingresa el número <strong id="yapeStepNum">000000000</strong><br>
+        3. Envía <strong id="yapeStepAmt">S/. 0.00</strong> con el concepto <strong>"El Charapita"</strong><br>
+        4. Sube la captura de pantalla aquí ↓
+      </div>
+      <div class="voucher-upload" id="voucherUploadArea">
+        <input type="file" class="voucher-input" id="voucherInput" accept="image/*" onchange="handleVoucher(event)">
+        <img class="voucher-preview" id="voucherPreview" alt="comprobante">
+        <div class="voucher-placeholder">
+          <div class="vp-icon">📲</div>
+          <p>Sube tu comprobante Yape</p>
+          <span>Captura de pantalla del pago</span>
+        </div>
+      </div>
+      <button class="send-voucher-btn" id="sendVoucherBtn" onclick="confirmPayment()" disabled>
+        Confirmar pago y hacer pedido →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ORDER SUCCESS MODAL ==================== -->
+
+<!-- TOAST -->
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let db = {
+  clients: [],
+  vendors: [],
+  products: [
+    {id:'p1',vendorId:'demo-vendor',name:'Juane de Gallina',desc:'Arroz con gallina envuelto en hoja de bijao.',price:18,cat:'amazonica',emoji:'🫕',badge:'Popular'},
+    {id:'p2',vendorId:'demo-vendor',name:'Tacacho con Cecina',desc:'Bolas de plátano verde con carne ahumada.',price:22,cat:'amazonica',emoji:'🍖',badge:'Favorito'},
+    {id:'p3',vendorId:'demo-vendor',name:'Patarashca de Paiche',desc:'Filete asado en hoja de bijao.',price:28,cat:'amazonica',emoji:'🐟',badge:'Chef'},
+    {id:'p4',vendorId:'demo-vendor',name:'Inchicapi de Gallina',desc:'Caldo espeso de maní con gallina.',price:16,cat:'amazonica',emoji:'🍲'},
+    {id:'p5',vendorId:'demo-vendor2',name:'Aji de Gallina',desc:'Clásico criollo con ají amarillo.',price:20,cat:'criolla',emoji:'🥘',badge:'Clásico'},
+    {id:'p6',vendorId:'demo-vendor2',name:'Lomo Saltado',desc:'Lomo fino salteado con verduras y papas.',price:24,cat:'criolla',emoji:'🥩'},
+    {id:'p7',vendorId:'demo-vendor',name:'Chicha Morada',desc:'Bebida de maíz morado con canela.',price:6,cat:'bebidas',emoji:'🍷'},
+    {id:'p8',vendorId:'demo-vendor2',name:'Mazamorra de Maíz',desc:'Postre amazónico con maíz y canela.',price:10,cat:'postres',emoji:'🍮'},
+  ],
+  orders: [],
+  activities: []
+};
+let currentUser = null;
+let cart = [];
+let editProductId = null;
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function go(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(screenId);
+  if (el) el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// ROLE SELECTION (Register)
+// ============================================================
+let selectedRole = 'client';
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('rc-client').classList.toggle('sel', role==='client');
+  document.getElementById('rc-vendor').classList.toggle('sel', role==='vendor');
+  document.getElementById('clientFields').style.display = role==='client' ? 'block' : 'none';
+  document.getElementById('vendorFields').style.display = role==='vendor' ? 'block' : 'none';
+}
+
+// ============================================================
+// REGISTER
+// ============================================================
+function doRegister() {
+  const err = document.getElementById('regErr');
+  err.style.display = 'none';
+  if (selectedRole === 'client') {
+    const nombre = v('cNombre'), apellido = v('cApellido'), email = v('cEmail'), tel = v('cTel'), dir = v('cDir'), pass = v('cPass');
+    if (!nombre||!apellido||!email||!tel||!dir||!pass) return showErr(err,'Por favor completa todos los campos.');
+    if (pass.length < 6) return showErr(err,'La contraseña debe tener al menos 6 caracteres.');
+    if (db.clients.find(c=>c.email===email)) return showErr(err,'Este correo ya está registrado.');
+    const client = {id:'c-'+Date.now(),nombre,apellido,email,tel,dir,pass,fecha:new Date().toLocaleDateString('es-PE')};
+    db.clients.push(client);
+    addActivity(`Nuevo cliente registrado: ${nombre} ${apellido}`,'green');
+    currentUser = {type:'client',...client};
+    enterClient();
+  } else {
+    const nombre = v('vNombre'), contacto = v('vContacto'), tel = v('vTel'), email = v('vEmail'), dir = v('vDir'), cat = v('vCat'), pass = v('vPass'), yape = v('vYape');
+    if (!nombre||!contacto||!tel||!email||!dir||!pass) return showErr(err,'Por favor completa todos los campos.');
+    if (pass.length < 6) return showErr(err,'La contraseña debe tener al menos 6 caracteres.');
+    if (db.vendors.find(v=>v.email===email)) return showErr(err,'Este correo ya está registrado.');
+    const vendor = {id:'v-'+Date.now(),nombre,contacto,tel,email,dir,cat,pass,yape,yapeOwnerName:contacto,fecha:new Date().toLocaleDateString('es-PE')};
+    db.vendors.push(vendor);
+    addActivity(`Nuevo vendedor registrado: ${nombre}`,'yellow');
+    currentUser = {type:'vendor',...vendor};
+    enterVendor();
+  }
+}
+
+// ============================================================
+// LOGIN
+// ============================================================
+function doLogin() {
+  const err = document.getElementById('loginErr');
+  err.style.display = 'none';
+  const email = v('lEmail'), pass = v('lPass');
+  if (!email||!pass) return showErr(err,'Ingresa tu correo y contraseña.');
+  const client = db.clients.find(c=>c.email===email && c.pass===pass);
+  if (client) { currentUser = {type:'client',...client}; enterClient(); return; }
+  const vendor = db.vendors.find(v=>v.email===email && v.pass===pass);
+  if (vendor) { currentUser = {type:'vendor',...vendor}; enterVendor(); return; }
+  showErr(err,'Correo o contraseña incorrectos. ¿Ya tienes cuenta?');
+}
+
+// ============================================================
+// CLIENT FLOW
+// ============================================================
+function enterClient() {
+  document.getElementById('clientName').textContent = currentUser.nombre;
+  document.getElementById('clientAvatar').textContent = currentUser.nombre[0].toUpperCase();
+  document.getElementById('clientGreet').textContent = `Hola ${currentUser.nombre}, ¿qué quieres comer hoy?`;
+  if (currentUser.dir) document.getElementById('cartDir').value = currentUser.dir;
+  cart = [];
+  renderCart();
+  renderFoodGrid('all');
+  go('clientHome');
+  toast(`¡Bienvenido, ${currentUser.nombre}! 🌶️`);
+}
+
+function renderFoodGrid(filter) {
+  const grid = document.getElementById('foodGrid');
+  const list = filter==='all' ? db.products : db.products.filter(p=>p.cat===filter);
+  if (!list.length) { grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--gray)">No hay platos en esta categoría aún.</div>'; return; }
+  grid.innerHTML = list.map(p => {
+    const vendor = db.vendors.find(vd=>vd.id===p.vendorId) || {nombre:'El Charapita'};
+    const imgContent = p.photo
+      ? `<img src="${p.photo}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
+      : (p.emoji||'🍽️');
+    return `<div class="food-card">
+      ${p.badge?`<div class="fc-badge">${p.badge}</div>`:''}
+      <div class="fc-img">${imgContent}</div>
+      <div class="fc-body">
+        <div class="fc-rating"><span class="stars">★★★★★</span> 4.8 · ${vendor.nombre||'El Charapita'}</div>
+        <div class="fc-name">${p.name}</div>
+        <div class="fc-desc">${p.desc}</div>
+        <div class="fc-footer">
+          <div class="fc-price">S/. ${parseFloat(p.price).toFixed(2)}</div>
+          <button class="fc-add" onclick="addToCart('${p.id}')">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterMenu(el,cat) {
+  document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  renderFoodGrid(cat);
+}
+
+// ============================================================
+// CART
+// ============================================================
+function addToCart(pid) {
+  const p = db.products.find(x=>x.id===pid);
+  if (!p) return;
+  const ex = cart.find(c=>c.id===pid);
+  if (ex) ex.qty++;
+  else cart.push({...p, qty:1});
+  renderCart();
+  toast(`✅ ${p.name} agregado`);
+}
+
+function renderCart() {
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cartCount').textContent = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartTotal').textContent = `S/. ${total.toFixed(2)}`;
+  const items = document.getElementById('cartItems');
+  if (!cart.length) {
+    items.innerHTML='<div class="cart-empty"><div class="ce-icon">🛒</div><div>Tu carrito está vacío</div><div style="font-size:.8rem;margin-top:.4rem;color:#bbb">Agrega platos desde el menú</div></div>';
+    document.getElementById('checkoutBtn').disabled = true;
+    return;
+  }
+  document.getElementById('checkoutBtn').disabled = false;
+  items.innerHTML = cart.map(c=>`
+    <div class="ci">
+      <div class="ci-emoji" style="${c.photo?'padding:0;overflow:hidden;':''}">
+        ${c.photo ? `<img src="${c.photo}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">` : (c.emoji||'🍽️')}
+      </div>
+      <div class="ci-info">
+        <div class="ci-name">${c.name}</div>
+        <div class="ci-price">S/. ${(c.price*c.qty).toFixed(2)}</div>
+        <div class="ci-ctrl">
+          <button class="ci-btn" onclick="changeQty('${c.id}',-1)">−</button>
+          <span class="ci-qty">${c.qty}</span>
+          <button class="ci-btn" onclick="changeQty('${c.id}',1)">+</button>
+          <button class="ci-del" onclick="removeFromCart('${c.id}')">🗑</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function changeQty(pid,d) {
+  const i = cart.findIndex(c=>c.id===pid);
+  if (i===-1) return;
+  cart[i].qty += d;
+  if (cart[i].qty<=0) cart.splice(i,1);
+  renderCart();
+}
+function removeFromCart(pid) { cart = cart.filter(c=>c.id!==pid); renderCart(); }
+function openCart() { document.getElementById('cartOverlay').classList.add('open'); document.getElementById('cartPanel').style.display='flex'; }
+function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); document.getElementById('cartPanel').style.display='none'; }
+
+function doCheckout() {
+  const dir = v('cartDir');
+  if (!dir) { toast('⚠️ Ingresa una dirección de entrega'); return; }
+  if (!cart.length) return;
+
+  // Find vendor of first item — show their yape
+  const firstProduct = db.products.find(p=>p.id===cart[0].id);
+  const vendor = firstProduct ? db.vendors.find(vd=>vd.id===firstProduct.vendorId) : null;
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+
+  if (vendor && vendor.yape) {
+    // Show Yape payment modal
+    closeCart();
+    pendingOrderDir = dir;
+    pendingOrderTotal = total;
+    pendingOrderVendor = vendor;
+    document.getElementById('yapeVendorName').textContent = vendor.nombre;
+    document.getElementById('yapeNumber').textContent = vendor.yape;
+    document.getElementById('yapeName').textContent = vendor.yapeOwnerName || vendor.contacto;
+    document.getElementById('yapeTotal').textContent = `S/. ${total.toFixed(2)}`;
+    document.getElementById('yapeStepNum').textContent = vendor.yape;
+    document.getElementById('yapeStepAmt').textContent = `S/. ${total.toFixed(2)}`;
+    // Reset voucher
+    document.getElementById('voucherPreview').src = '';
+    document.getElementById('voucherUploadArea').classList.remove('has-img');
+    document.getElementById('sendVoucherBtn').disabled = true;
+    voucherBase64 = null;
+    openModal('yapeModal');
+  } else {
+    // No yape configured, proceed normally
+    finalizeOrder(dir, total, vendor);
+  }
+}
+
+let pendingOrderDir = '', pendingOrderTotal = 0, pendingOrderVendor = null, voucherBase64 = null;
+
+function handleVoucher(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 8*1024*1024) { toast('⚠️ La imagen es muy grande (máx 8MB)'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    voucherBase64 = ev.target.result;
+    document.getElementById('voucherPreview').src = voucherBase64;
+    document.getElementById('voucherUploadArea').classList.add('has-img');
+    document.getElementById('sendVoucherBtn').disabled = false;
+    toast('✅ Comprobante cargado');
+  };
+  reader.readAsDataURL(file);
+}
+
+function confirmPayment() {
+  if (!voucherBase64) { toast('⚠️ Sube tu comprobante de pago'); return; }
+  closeModal('yapeModal');
+  finalizeOrder(pendingOrderDir, pendingOrderTotal, pendingOrderVendor, voucherBase64);
+  toast('💜 ¡Pago confirmado con Yape!');
+}
+
+function finalizeOrder(dir, total, vendor, voucher=null) {
+  const orderNum = '#' + (db.orders.length + 1001);
+  const order = {
+    id: orderNum,
+    clientId: currentUser.id,
+    clientName: currentUser.nombre + ' ' + currentUser.apellido,
+    items: cart.map(c=>`${c.name} x${c.qty}`).join(', '),
+    total, dir,
+    vendorId: vendor?.id,
+    voucher,
+    status: 'pending',
+    hora: new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}),
+    fecha: new Date().toLocaleDateString('es-PE')
+  };
+  db.orders.push(order);
+  addActivity(`Pedido ${orderNum} — ${currentUser.nombre} — S/. ${total.toFixed(2)}`+(voucher?' 💜':''),'orange');
+  document.getElementById('orderSummary').innerHTML = `
+    <strong style="color:#fff">Pedido ${orderNum}</strong><br>
+    📍 Entrega en: ${dir}<br>
+    🍽️ ${order.items}<br>
+    💰 Total: S/. ${total.toFixed(2)}<br>
+    ${voucher ? '💜 Comprobante Yape enviado' : ''}
+  `;
+  cart = [];
+  renderCart();
+  closeCart();
+  go('orderSuccess');
+  setTimeout(()=>{ document.getElementById('ts3').className='ts-dot done'; document.getElementById('ts3').textContent='🛵'; },3000);
+  setTimeout(()=>{ document.getElementById('ts4').className='ts-dot done'; document.getElementById('ts4').textContent='🏠'; toast('🏠 ¡Tu pedido fue entregado!'); },7000);
+}
+
+// ============================================================
+// VENDOR FLOW
+// ============================================================
+function enterVendor() {
+  document.getElementById('vendorRestName').textContent = currentUser.nombre;
+  document.getElementById('vendorAvatar').textContent = currentUser.nombre[0].toUpperCase();
+  document.getElementById('vendorWelcome').textContent = `¡Hola, ${currentUser.contacto}! 👋`;
+  document.getElementById('vendorCity').textContent = currentUser.dir;
+  // Show yape badge if set
+  const badge = document.getElementById('vendorYapeBadge');
+  const yapeNum = document.getElementById('vendorYapeNum');
+  if (currentUser.yape) {
+    badge.style.display = 'inline-flex';
+    yapeNum.textContent = currentUser.yape;
+  } else {
+    badge.style.display = 'none';
+  }
+  renderVendorDashboard();
+  go('vendorHome');
+  toast(`¡Bienvenido, ${currentUser.nombre}! 🍴`);
+  if (!currentUser.yape) setTimeout(()=>toast('💜 Configura tu Yape para recibir pagos'),1500);
+}
+
+function renderVendorDashboard() {
+  const myProducts = db.products.filter(p=>p.vendorId===currentUser.id);
+  const myOrders = db.orders.filter(o=>myProducts.some(p=>o.items.includes(p.name)));
+  const income = myOrders.reduce((s,o)=>s+o.total,0);
+  document.getElementById('vk-products').textContent = myProducts.length;
+  document.getElementById('vk-orders').textContent = myOrders.length;
+  document.getElementById('vk-income').textContent = `S/. ${income.toFixed(0)}`;
+  document.getElementById('vOrderCount').textContent = `${myOrders.length} pedidos`;
+  // Products grid
+  const grid = document.getElementById('vendorProductsGrid');
+  grid.innerHTML = myProducts.map(p=>`
+    <div class="vp-card">
+      <div class="vp-img" style="height:100px;overflow:hidden;">${p.photo ? `<img src="${p.photo}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">` : `<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#fff3e0,#ffe0c3)">${p.emoji||'🍽️'}</div>`}</div>
+      <div class="vp-body">
+        <div class="vp-name">${p.name}</div>
+        <div class="vp-price">S/. ${parseFloat(p.price).toFixed(2)}</div>
+        <div class="vp-actions">
+          <button class="vp-btn vp-edit" onclick="openEditProduct('${p.id}')">Editar</button>
+          <button class="vp-btn vp-del" onclick="deleteProduct('${p.id}')">Eliminar</button>
+        </div>
+      </div>
+    </div>`).join('') +
+    `<div class="add-product-card" onclick="openAddProduct()"><div class="apc-icon">+</div><div class="apc-text">Agregar plato</div></div>`;
+  // Orders
+  document.getElementById('vendorOrdersBody').innerHTML = myOrders.length
+    ? myOrders.slice(-20).reverse().map(o=>`
+      <tr>
+        <td style="color:var(--orange);font-weight:700">${o.id}</td>
+        <td>${o.clientName}</td>
+        <td style="font-size:.78rem;color:var(--gray);max-width:180px">${o.items}</td>
+        <td style="color:var(--orange);font-weight:600">S/. ${o.total.toFixed(2)}</td>
+        <td style="text-align:center">
+          ${o.voucher
+            ? `<button onclick="viewVoucher('${o.id}')" style="background:linear-gradient(135deg,#ede9fe,#f3e8ff);border:1px solid #c4b5fd;color:#6d28d9;border-radius:8px;padding:4px 10px;font-size:.72rem;font-weight:700;cursor:pointer;">💜 Ver Yape</button>`
+            : `<span style="font-size:.72rem;color:var(--gray)">Sin comprobante</span>`}
+        </td>
+        <td>
+          <select onchange="updateOrderStatus('${o.id}',this.value)" style="background:var(--cream);border:1px solid var(--lg);border-radius:8px;padding:4px 8px;font-size:.75rem;font-family:'DM Sans',sans-serif;color:var(--dark);cursor:pointer;">
+            <option value="pending" ${o.status==='pending'?'selected':''}>⏳ Preparando</option>
+            <option value="transit" ${o.status==='transit'?'selected':''}>🚚 En camino</option>
+            <option value="done" ${o.status==='done'?'selected':''}>✅ Entregado</option>
+          </select>
+        </td>
+        <td>
+          ${o.voucher
+            ? `<button onclick="approveOrder('${o.id}')" style="background:${o.approved?'#dcfce7':'#fff'};border:1px solid ${o.approved?'#16a34a':'var(--lg)'};color:${o.approved?'#16a34a':'var(--gray)'};border-radius:8px;padding:4px 10px;font-size:.72rem;font-weight:700;cursor:pointer;">${o.approved?'✅ Aprobado':'Aprobar'}</button>`
+            : '—'}
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="7" style="text-align:center;color:var(--gray);padding:2rem">Aún no tienes pedidos</td></tr>';
+}
+
+// ============================================================
+// PRODUCT CRUD
+// ============================================================
+function handleProductImg(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 5*1024*1024) { toast('⚠️ La imagen es muy grande (máx 5MB)'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    productPhotoBase64 = ev.target.result;
+    document.getElementById('pImgPreview').src = productPhotoBase64;
+    document.getElementById('imgUploadArea').classList.add('has-img');
+    toast('📷 Foto cargada');
+  };
+  reader.readAsDataURL(file);
+}
+
+let productPhotoBase64 = null;
+
+function openAddProduct() {
+  editProductId = null;
+  productPhotoBase64 = null;
+  document.getElementById('addProdTitle').textContent = 'Agregar plato';
+  ['pName','pDesc','pPrice','pEmoji'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pCat').value='amazonica';
+  document.getElementById('prodErr').style.display='none';
+  document.getElementById('pImgPreview').src = '';
+  document.getElementById('imgUploadArea').classList.remove('has-img');
+  openModal('addProductModal');
+}
+function openEditProduct(pid) {
+  const p = db.products.find(x=>x.id===pid);
+  if (!p) return;
+  editProductId = pid;
+  productPhotoBase64 = p.photo || null;
+  document.getElementById('addProdTitle').textContent = 'Editar plato';
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pDesc').value = p.desc;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pCat').value = p.cat;
+  document.getElementById('pEmoji').value = p.emoji||'';
+  document.getElementById('prodErr').style.display='none';
+  if (p.photo) {
+    document.getElementById('pImgPreview').src = p.photo;
+    document.getElementById('imgUploadArea').classList.add('has-img');
+  } else {
+    document.getElementById('pImgPreview').src = '';
+    document.getElementById('imgUploadArea').classList.remove('has-img');
+  }
+  openModal('addProductModal');
+}
+function saveProduct() {
+  const err = document.getElementById('prodErr');
+  const name = v('pName'), desc = v('pDesc'), price = v('pPrice'), cat = v('pCat'), emoji = v('pEmoji')||'🍽️';
+  if (!name||!desc||!price) return showErr(err,'Completa nombre, descripción y precio.');
+  if (isNaN(price)||parseFloat(price)<=0) return showErr(err,'El precio debe ser un número mayor a 0.');
+  if (editProductId) {
+    const i = db.products.findIndex(p=>p.id===editProductId);
+    if (i!==-1) db.products[i] = {...db.products[i],name,desc,price:parseFloat(price),cat,emoji,photo:productPhotoBase64||db.products[i].photo};
+    toast('✅ Plato actualizado');
+    addActivity(`Producto editado: ${name}`,'yellow');
+  } else {
+    const p = {id:'p-'+Date.now(),vendorId:currentUser.id,name,desc,price:parseFloat(price),cat,emoji,photo:productPhotoBase64||null};
+    db.products.push(p);
+    toast('✅ ¡Plato agregado al menú!');
+    addActivity(`Nuevo producto: ${name} por ${currentUser.nombre}`,'green');
+  }
+  closeModal('addProductModal');
+  renderVendorDashboard();
+}
+
+function openYapeSettings() {
+  document.getElementById('yapeOwnerName').value = currentUser.yapeOwnerName || currentUser.contacto || '';
+  document.getElementById('yapeOwnerNum').value = currentUser.yape || '';
+  openModal('yapeSettingsModal');
+}
+function saveYapeSettings() {
+  const num = document.getElementById('yapeOwnerNum').value.trim();
+  const name = document.getElementById('yapeOwnerName').value.trim();
+  if (!num || num.length < 9) { toast('⚠️ Ingresa un número válido de 9 dígitos'); return; }
+  // Update vendor in db and currentUser
+  currentUser.yape = num;
+  currentUser.yapeOwnerName = name;
+  const idx = db.vendors.findIndex(vd=>vd.id===currentUser.id);
+  if (idx !== -1) { db.vendors[idx].yape = num; db.vendors[idx].yapeOwnerName = name; }
+  closeModal('yapeSettingsModal');
+  document.getElementById('vendorYapeBadge').style.display = 'inline-flex';
+  document.getElementById('vendorYapeNum').textContent = num;
+  toast('💜 ¡Número Yape guardado!');
+}
+function deleteProduct(pid) {
+  if (!confirm('¿Eliminar este plato del menú?')) return;
+  db.products = db.products.filter(p=>p.id!==pid);
+  renderVendorDashboard();
+  toast('🗑️ Plato eliminado');
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function doAdminLogin() {
+  const u = document.getElementById('admUser').value.trim();
+  const p = document.getElementById('admPass').value.trim();
+  const err = document.getElementById('admErr');
+  if (u==='admin' && p==='charapita2025') {
+    err.style.display='none';
+    renderAdminAll();
+    go('adminPanel');
+  } else {
+    err.style.display='block';
+    setTimeout(()=>err.style.display='none',3000);
+  }
+}
+function renderAdminAll() {
+  // KPIs
+  document.getElementById('admKpis').innerHTML = `
+    <div class="kpi"><div class="kpi-ico">👥</div><div class="kpi-v">${db.clients.length}</div><div class="kpi-l">Clientes</div><div class="kpi-t">↑ registros hoy</div></div>
+    <div class="kpi"><div class="kpi-ico">🍴</div><div class="kpi-v">${db.vendors.length}</div><div class="kpi-l">Vendedores</div><div class="kpi-t">↑ activos</div></div>
+    <div class="kpi"><div class="kpi-ico">🛒</div><div class="kpi-v">${db.orders.length}</div><div class="kpi-l">Pedidos totales</div><div class="kpi-t">↑ en tiempo real</div></div>
+    <div class="kpi"><div class="kpi-ico">🍽️</div><div class="kpi-v">${db.products.length}</div><div class="kpi-l">Productos</div></div>
+    <div class="kpi"><div class="kpi-ico">💰</div><div class="kpi-v">S/. ${db.orders.reduce((s,o)=>s+o.total,0).toFixed(0)}</div><div class="kpi-l">Ingresos totales</div><div class="kpi-t">↑ acumulado</div></div>
+  `;
+  // User stats
+  document.getElementById('admUserStats').innerHTML = `
+    👥 Clientes: <strong style="color:#fff">${db.clients.length}</strong><br>
+    🍴 Vendedores: <strong style="color:#fff">${db.vendors.length}</strong><br>
+    🛒 Pedidos: <strong style="color:#fff">${db.orders.length}</strong><br>
+    🍽️ Productos: <strong style="color:#fff">${db.products.length}</strong>
+  `;
+  // Activity
+  document.getElementById('admActivity').innerHTML = db.activities.length
+    ? db.activities.slice(-8).reverse().map(a=>`
+      <div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+        <div style="width:7px;height:7px;border-radius:50%;background:${a.color==='green'?'#4ade80':a.color==='yellow'?'var(--yellow)':'var(--orange)'};margin-top:5px;flex-shrink:0"></div>
+        <div><div style="color:rgba(255,255,255,.6);font-size:.8rem">${a.text}</div><div style="color:rgba(255,255,255,.2);font-size:.72rem;margin-top:1px">${a.time}</div></div>
+      </div>`).join('')
+    : '<div style="color:rgba(255,255,255,.25);font-size:.82rem;padding:.5rem 0">Sin actividad registrada</div>';
+  // Clients
+  document.getElementById('admClientCount').textContent = `${db.clients.length} clientes`;
+  document.getElementById('admClientsBody').innerHTML = db.clients.length
+    ? db.clients.map(c=>`<tr>
+        <td><span class="ua">${c.nombre[0]}</span>${c.nombre} ${c.apellido}</td>
+        <td style="color:rgba(255,255,255,.4)">${c.email}</td>
+        <td>${c.tel}</td>
+        <td style="color:rgba(255,255,255,.4);font-size:.75rem">${c.dir}</td>
+        <td style="color:rgba(255,255,255,.3)">${c.fecha}</td>
+        <td><span class="b-active">Activo</span></td>
+        <td>
+          <button class="adm-act-btn" onclick="toast('👤 ${c.nombre}')">Ver</button>
+          <button class="adm-act-btn danger" onclick="if(confirm('¿Suspender?'))toast('⚠️ Usuario suspendido')">Suspender</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="7" style="text-align:center;color:rgba(255,255,255,.25);padding:2rem">No hay clientes registrados aún</td></tr>';
+  // Vendors
+  document.getElementById('admVendorCount').textContent = `${db.vendors.length} vendedores`;
+  document.getElementById('admVendorsBody').innerHTML = db.vendors.length
+    ? db.vendors.map(v=>`<tr>
+        <td><span class="ua" style="background:linear-gradient(135deg,#16a34a,#22c55e)">${v.nombre[0]}</span><strong style="color:#fff">${v.nombre}</strong></td>
+        <td>${v.contacto}</td>
+        <td style="color:rgba(255,255,255,.4)">${v.email}</td>
+        <td style="color:rgba(255,255,255,.4);font-size:.75rem">${v.dir}</td>
+        <td>${v.cat}</td>
+        <td>${db.products.filter(p=>p.vendorId===v.id).length}</td>
+        <td><span class="b-active">Activo</span></td>
+        <td>
+          <button class="adm-act-btn" onclick="toast('🍴 ${v.nombre}')">Ver</button>
+          <button class="adm-act-btn danger" onclick="if(confirm('¿Suspender?'))toast('⚠️ Vendedor suspendido')">Suspender</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="8" style="text-align:center;color:rgba(255,255,255,.25);padding:2rem">No hay vendedores registrados aún</td></tr>';
+  // Orders
+  document.getElementById('admOrderCount').textContent = `${db.orders.length} pedidos`;
+  const statMap = {pending:'s-pending',transit:'s-transit',done:'s-done'};
+  document.getElementById('admOrdersBody').innerHTML = db.orders.length
+    ? db.orders.slice().reverse().map(o=>`<tr>
+        <td style="color:var(--orange);font-weight:700">${o.id}</td>
+        <td>${o.clientName}</td>
+        <td style="color:rgba(255,255,255,.45);font-size:.78rem">${o.items.substring(0,40)}...</td>
+        <td style="color:var(--yellow);font-weight:600">S/. ${o.total.toFixed(2)}</td>
+        <td><span class="${statMap[o.status]||'s-pending'}">${o.status==='pending'?'⏳ Prep.':o.status==='transit'?'🚚 Camino':'✅ Listo'}</span></td>
+        <td style="color:rgba(255,255,255,.3)">${o.hora}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="6" style="text-align:center;color:rgba(255,255,255,.25);padding:2rem">No hay pedidos aún</td></tr>';
+  // Products
+  document.getElementById('admProductCount').textContent = `${db.products.length} productos`;
+  document.getElementById('admProductsBody').innerHTML = db.products.map(p=>{
+    const v = db.vendors.find(x=>x.id===p.vendorId)||{nombre:'El Charapita'};
+    return `<tr>
+      <td><strong style="color:#fff">${p.emoji||'🍽️'} ${p.name}</strong></td>
+      <td style="color:rgba(255,255,255,.45)">${v.nombre}</td>
+      <td>${p.cat}</td>
+      <td style="color:var(--yellow);font-weight:600">S/. ${p.price}</td>
+      <td><span class="b-active">Activo</span></td>
+      <td>
+        <button class="adm-act-btn" onclick="toast('🍽️ ${p.name}')">Ver</button>
+        <button class="adm-act-btn danger" onclick="if(confirm('¿Eliminar?')){db.products=db.products.filter(x=>x.id!=='${p.id}');renderAdminAll();toast('🗑️ Eliminado')}">Eliminar</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function admSec(el, secId) {
+  document.querySelectorAll('.adm-item').forEach(i=>i.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.adm-section').forEach(s=>s.classList.remove('on'));
+  document.getElementById(secId).classList.add('on');
+  const titles = {'adm-dashboard':'Dashboard','adm-clientes':'Clientes','adm-vendedores':'Vendedores','adm-pedidos':'Pedidos','adm-productos':'Productos','adm-config':'Configuración'};
+  document.getElementById('admPageTitle').textContent = titles[secId]||'';
+  renderAdminAll();
+}
+
+// ============================================================
+// VOUCHER & ORDER MANAGEMENT (VENDOR)
+// ============================================================
+let currentViewingOrderId = null;
+
+function viewVoucher(orderId) {
+  const order = db.orders.find(o=>o.id===orderId);
+  if (!order || !order.voucher) return;
+  currentViewingOrderId = orderId;
+  document.getElementById('voucherViewOrderId').textContent = `Pedido ${order.id} · ${order.hora} · ${order.fecha}`;
+  document.getElementById('voucherViewDetails').innerHTML = `
+    👤 <strong>Cliente:</strong> ${order.clientName}<br>
+    🍽️ <strong>Platos:</strong> ${order.items}<br>
+    📍 <strong>Entrega:</strong> ${order.dir}<br>
+    💰 <strong>Total pagado:</strong> <span style="color:var(--orange);font-weight:700">S/. ${order.total.toFixed(2)}</span>
+  `;
+  document.getElementById('voucherViewImg').src = order.voucher;
+  const approveBtn = document.getElementById('voucherApproveBtn');
+  if (order.approved) {
+    approveBtn.textContent = '✅ Ya aprobado';
+    approveBtn.style.background = '#dcfce7';
+    approveBtn.style.color = '#16a34a';
+    approveBtn.disabled = true;
+  } else {
+    approveBtn.textContent = '✅ Aprobar pedido';
+    approveBtn.style.background = 'linear-gradient(135deg,#16a34a,#22c55e)';
+    approveBtn.style.color = '#fff';
+    approveBtn.disabled = false;
+  }
+  openModal('voucherViewModal');
+}
+
+function approveFromModal() {
+  approveOrder(currentViewingOrderId);
+  closeModal('voucherViewModal');
+}
+
+function rejectFromModal() {
+  if (!currentViewingOrderId) return;
+  const order = db.orders.find(o=>o.id===currentViewingOrderId);
+  if (order) { order.status = 'rejected'; order.approved = false; }
+  closeModal('voucherViewModal');
+  renderVendorDashboard();
+  toast('❌ Pedido rechazado');
+}
+
+function approveOrder(orderId) {
+  const order = db.orders.find(o=>o.id===orderId);
+  if (!order) return;
+  order.approved = true;
+  order.status = 'transit';
+  addActivity(`Pago aprobado: pedido ${orderId}`,'green');
+  renderVendorDashboard();
+  toast('✅ ¡Pago verificado y pedido aprobado!');
+}
+
+function updateOrderStatus(orderId, newStatus) {
+  const order = db.orders.find(o=>o.id===orderId);
+  if (order) { order.status = newStatus; addActivity(`Pedido ${orderId} → ${newStatus==='transit'?'En camino':newStatus==='done'?'Entregado':'Preparando'}`,'yellow'); }
+  renderVendorDashboard();
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function togglePass(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = '🙈';
+    btn.title = 'Ocultar contraseña';
+  } else {
+    input.type = 'password';
+    btn.textContent = '👁️';
+    btn.title = 'Ver contraseña';
+  }
+  input.focus();
+}
+function v(id) { return document.getElementById(id)?.value.trim()||''; }
+function showErr(el, msg) { el.textContent=msg; el.style.display='block'; setTimeout(()=>el.style.display='none',4000); }
+function toast(msg) {
+  const t = document.getElementById('toastEl');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+function logout() { currentUser=null; cart=[]; go('landing'); toast('👋 Hasta pronto'); }
+function addActivity(text, color='orange') {
+  db.activities.push({text, color, time: new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})});
+}
+</script>
+</body>
+</html>
